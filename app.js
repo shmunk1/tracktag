@@ -37,7 +37,7 @@ $('#pick').onchange = async e => {
 function render() {
   const multi = files.length > 1;
   $('#empty').hidden = !!files.length;
-  $('#editor').hidden = $('#other').hidden = !files.length;
+  $('#editor').hidden = $('#other').hidden = $('#home').hidden = !files.length;
   $('#subtitle').textContent = multi ? `${files.length} fichiers` : files[0]?.name || '';
   $('#msg').textContent = '';
 
@@ -84,6 +84,8 @@ $('#pickcover').onchange = async e => {
     $('#msg').textContent = "Impossible de lire cette image.";
   }
 };
+
+$('#home').onclick = () => { files = []; cover = 'keep'; render(); };
 
 $('#rmcover').onclick = () => { cover = null; showCover(); };
 
